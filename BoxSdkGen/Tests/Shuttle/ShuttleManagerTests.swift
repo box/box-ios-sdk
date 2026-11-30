@@ -79,7 +79,7 @@ class ShuttleManagerTests: RetryableTestCase {
         await runWithRetryAsync {
             let resourceId: String = "123456"
             await XCTAssertThrowsErrorAsync(try await client.shuttle.getShuttleReportsV2026R0(queryParams: GetShuttleReportsV2026R0QueryParams(runId: resourceId)))
-            await XCTAssertThrowsErrorAsync(try await client.shuttle.createShuttleReportV2026R0(requestBody: ShuttleReportCreateRequestV2026R0(runId: resourceId, format: ShuttleReportCreateRequestV2026R0FormatField.csv, sections: ["summary"])))
+            await XCTAssertThrowsErrorAsync(try await client.shuttle.createShuttleReportV2026R0(requestBody: ShuttleReportCreateRequestV2026R0(runId: resourceId, format: ShuttleReportCreateRequestV2026R0FormatField.csv, sections: ["transfer_overview"])))
             await XCTAssertThrowsErrorAsync(try await client.shuttle.getShuttleReportByIdV2026R0(shuttleReportId: resourceId))
         }
     }
