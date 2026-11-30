@@ -2,10 +2,7 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:Readme.md">
-   </FileRef>
-   <FileRef
-      location = "group:docs/usage/getting-started.md">
+      location = "group:../README.md">
    </FileRef>
    <FileRef
       location = "group:BoxSDK.xcodeproj">
@@ -20,33 +17,24 @@
       location = "group:Cartfile.resolved">
    </FileRef>
    <FileRef
-      location = "group:CODE_OF_CONDUCT.md">
+      location = "group:../CODE_OF_CONDUCT.md">
    </FileRef>
    <FileRef
-      location = "group:CONTRIBUTING.md">
+      location = "group:../CONTRIBUTING.md">
    </FileRef>
    <FileRef
-      location = "group:Dangerfile">
+      location = "group:../LICENSE">
    </FileRef>
    <FileRef
-      location = "group:Gemfile">
+      location = "group:../LICENSES-THIRD-PARTY.txt">
    </FileRef>
    <FileRef
-      location = "group:Gemfile.lock">
-   </FileRef>
-   <FileRef
-      location = "group:LICENSE">
-   </FileRef>
-   <FileRef
-      location = "group:LICENSES-THIRD-PARTY.txt">
-   </FileRef>
-   <FileRef
-      location = "group:Package.swift">
+      location = "group:../Package.swift">
    </FileRef>
    <FileRef
       location = "group:Package.resolved">
    </FileRef>
    <FileRef
-      location = "group:BoxSDK.podspec">
+      location = "group:../BoxSDK.podspec">
    </FileRef>
 </Workspace>
