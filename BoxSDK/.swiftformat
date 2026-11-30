@@ -12,7 +12,7 @@
 --commas inline
 
 # file options
---exclude Pods,**/*generated.swift,**/fastlane,SampleApps
+--exclude Pods,**/*generated.swift,SampleApps
 
 # rules
 --disable blankLinesAroundMark

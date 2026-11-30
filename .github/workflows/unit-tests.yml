@@ -29,11 +29,8 @@ jobs:
           xcrun simctl list runtimes
       - name: List Xcode available versions
         run: ls -n /Applications/ | grep Xcode*
-      - name: Setup - Ruby and bundler dependencies
-        uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
-          ruby-version: '3.2'
+      - name: Install dependencies
+        run: gem install slather
       - name: Setup carthage dependencies
         working-directory: BoxSDK
         run: ./scripts/bootstrap
@@ -45,7 +42,7 @@ jobs:
         working-directory: BoxSDK
         shell: bash
         run: echo "branch=${GITHUB_REF#refs/heads/}" >> "$GITHUB_OUTPUT"
-      - run: bundle exec slather
+      - run: slather
         working-directory: BoxSDK
         env:
           GIT_BRANCH: ${{ steps.get_branch.outputs.branch }}
