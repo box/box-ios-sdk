@@ -30,7 +30,7 @@ jobs:
       - name: List Xcode available versions
         run: ls -n /Applications/ | grep Xcode*
       - name: Install dependencies
-        run: gem install slather
+        run: gem install slather -v 2.8.7 --no-document
       - name: Setup carthage dependencies
         working-directory: BoxSDK
         run: ./scripts/bootstrap
