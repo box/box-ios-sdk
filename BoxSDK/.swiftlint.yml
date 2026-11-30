@@ -99,7 +99,6 @@ excluded:
   - Tests
   - Vendor
   - Scripts
-  - fastlane
   - R.generated.swift
   - Package.swift
 
