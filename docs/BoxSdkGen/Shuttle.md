@@ -1238,7 +1238,7 @@ See the endpoint docs at
 
 <!-- sample post_shuttle_reports_v2026.0 -->
 ```
-try await client.shuttle.createShuttleReportV2026R0(requestBody: ShuttleReportCreateRequestV2026R0(runId: resourceId, format: ShuttleReportCreateRequestV2026R0FormatField.csv, sections: ["summary"]))
+try await client.shuttle.createShuttleReportV2026R0(requestBody: ShuttleReportCreateRequestV2026R0(runId: resourceId, format: ShuttleReportCreateRequestV2026R0FormatField.csv, sections: ["transfer_overview"]))
 ```
 
 ### Arguments
