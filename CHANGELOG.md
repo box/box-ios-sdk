@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.21.0](https://github.com/box/box-ios-sdk/compare/6.20.0...6.21.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **boxsdkgen:** rename search `deleted_user_ids` to `deleter_user_ids` (box/box-openapi#631) (#1768)
+
+### New Features and Enhancements
+
+* **boxsdkgen:** add AI sessions API support for Swift SDK (box/box-openapi[#630](https://github.com/box/box-ios-sdk/issues/630)) ([#1763](https://github.com/box/box-ios-sdk/issues/1763)) ([6ebe52d](https://github.com/box/box-ios-sdk/commit/6ebe52d4e5e9d30543c02e8844d95552d16a782c))
+* **boxsdkgen:** rename search `deleted_user_ids` to `deleter_user_ids` (box/box-openapi[#631](https://github.com/box/box-ios-sdk/issues/631)) ([#1768](https://github.com/box/box-ios-sdk/issues/1768)) ([3cfcbcf](https://github.com/box/box-ios-sdk/commit/3cfcbcfc4fe26903e80926fd66e65495e696c132))
+
 ## [6.20.0](https://github.com/box/box-ios-sdk/compare/6.19.0...6.20.0) (2026-11-18)
 
 
