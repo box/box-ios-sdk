@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [10.21.0](https://github.com/box/box-ios-sdk/compare/10.20.0...10.21.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* Rename search parameter to `deleter_user_ids` (box/box-openapi#631) (#1766)
+
+### New Features and Enhancements
+
+* add AI sessions API support and documentation (box/box-openapi[#630](https://github.com/box/box-ios-sdk/issues/630)) ([#1762](https://github.com/box/box-ios-sdk/issues/1762)) ([16f55e3](https://github.com/box/box-ios-sdk/commit/16f55e35dd6c500acc3c5ec0afbf2144f1d4f0f6))
+* Rename search parameter to `deleter_user_ids` (box/box-openapi[#631](https://github.com/box/box-ios-sdk/issues/631)) ([#1766](https://github.com/box/box-ios-sdk/issues/1766)) ([3ebf16f](https://github.com/box/box-ios-sdk/commit/3ebf16fac668c4af889a44659229d1db6c0637e9))
+
 ## [10.20.0](https://github.com/box/box-ios-sdk/compare/10.19.0...10.20.0) (2026-11-18)
 
 
