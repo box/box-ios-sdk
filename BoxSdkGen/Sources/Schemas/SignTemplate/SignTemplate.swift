@@ -41,21 +41,16 @@ public class SignTemplate: Codable, RawJSONReadable {
     /// The name of the template.
     @CodableTriState public private(set) var name: String?
 
-    /// Subject of signature request email. This is cleaned by sign
-    /// request. If this field is not passed, a default subject will be used.
+    /// Subject of the signature request email. HTML tags are removed, but the
+    /// text inside them is kept. If not set, a default subject is used.
     @CodableTriState public private(set) var emailSubject: String?
 
-    /// Message to include in signature request email. The field
-    /// is cleaned through sanitization of specific characters. However,
-    /// some html tags are allowed. Links included in the
-    /// message are also converted to hyperlinks in the email. The
-    /// message may contain the following html tags including `a`, `abbr`,
-    /// `acronym`, `b`, `blockquote`, `code`, `em`, `i`, `ul`, `li`, `ol`, and
-    /// `strong`. Be aware that when the text
-    /// to html ratio is too high, the email
-    /// may end up in spam filters. Custom styles on
-    /// these tags are not allowed.
-    /// If this field is not passed, a default message will be used.
+    /// Message to include in the signature request email. Box removes special
+    /// characters and HTML tags except `a`, `abbr`, `b`,
+    /// `blockquote`, `code`, `em`, `i`, `ul`, `li`, `ol`, and `strong`. Custom
+    /// styles on allowed tags are removed. Box converts links in the message to
+    /// hyperlinks. A high ratio of HTML to text can send the email to spam. If
+    /// not set, a default message is used.
     @CodableTriState public private(set) var emailMessage: String?
 
     /// Set the number of days after which the
@@ -128,19 +123,14 @@ public class SignTemplate: Codable, RawJSONReadable {
     ///   - type: The value will always be `sign-template`.
     ///   - id: Template identifier.
     ///   - name: The name of the template.
-    ///   - emailSubject: Subject of signature request email. This is cleaned by sign
-    ///     request. If this field is not passed, a default subject will be used.
-    ///   - emailMessage: Message to include in signature request email. The field
-    ///     is cleaned through sanitization of specific characters. However,
-    ///     some html tags are allowed. Links included in the
-    ///     message are also converted to hyperlinks in the email. The
-    ///     message may contain the following html tags including `a`, `abbr`,
-    ///     `acronym`, `b`, `blockquote`, `code`, `em`, `i`, `ul`, `li`, `ol`, and
-    ///     `strong`. Be aware that when the text
-    ///     to html ratio is too high, the email
-    ///     may end up in spam filters. Custom styles on
-    ///     these tags are not allowed.
-    ///     If this field is not passed, a default message will be used.
+    ///   - emailSubject: Subject of the signature request email. HTML tags are removed, but the
+    ///     text inside them is kept. If not set, a default subject is used.
+    ///   - emailMessage: Message to include in the signature request email. Box removes special
+    ///     characters and HTML tags except `a`, `abbr`, `b`,
+    ///     `blockquote`, `code`, `em`, `i`, `ul`, `li`, `ol`, and `strong`. Custom
+    ///     styles on allowed tags are removed. Box converts links in the message to
+    ///     hyperlinks. A high ratio of HTML to text can send the email to spam. If
+    ///     not set, a default message is used.
     ///   - daysValid: Set the number of days after which the
     ///     created signature request will automatically
     ///     expire if not completed. By default, we do
