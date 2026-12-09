@@ -27,7 +27,7 @@ class WeblinksManagerTests: RetryableTestCase {
             let updatedName: String = Utils.getUUID()
             let updatedWeblink: WebLink = try await client.webLinks.updateWebLinkById(webLinkId: weblink.id, requestBody: UpdateWebLinkByIdRequestBody(name: updatedName, sharedLink: UpdateWebLinkByIdRequestBodySharedLinkField(access: UpdateWebLinkByIdRequestBodySharedLinkAccessField.open, password: .value(password))))
             XCTAssertTrue(updatedWeblink.name == updatedName)
-            XCTAssertTrue(Utils.Strings.toString(value: updatedWeblink.sharedLink!.access!) == "open")
+            XCTAssertTrue(Utils.Strings.toString(value: updatedWeblink.sharedLink!.access) == "open")
             try await client.webLinks.deleteWebLinkById(webLinkId: weblink.id)
             let deletedWeblink: WebLink = try await client.webLinks.getWebLinkById(webLinkId: weblink.id)
             XCTAssertTrue(Utils.Strings.toString(value: deletedWeblink.itemStatus!) == "trashed")
