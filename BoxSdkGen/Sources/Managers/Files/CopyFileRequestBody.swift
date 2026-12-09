@@ -24,8 +24,8 @@ public class CopyFileRequestBody: Codable, RawJSONReadable {
     /// There are some restrictions to the file name. Names containing
     /// non-printable ASCII characters, forward and backward slashes
     /// (`/`, `\`), and protected names like `.` and `..` are
-    /// automatically sanitized by removing the non-allowed
-    /// characters.
+    /// automatically sanitized. For example, a forward slash is
+    /// replaced with an underscore (`_`).
     public let name: String?
 
     /// An optional ID of the specific file version to copy.
@@ -40,8 +40,8 @@ public class CopyFileRequestBody: Codable, RawJSONReadable {
     ///     There are some restrictions to the file name. Names containing
     ///     non-printable ASCII characters, forward and backward slashes
     ///     (`/`, `\`), and protected names like `.` and `..` are
-    ///     automatically sanitized by removing the non-allowed
-    ///     characters.
+    ///     automatically sanitized. For example, a forward slash is
+    ///     replaced with an underscore (`_`).
     ///   - version: An optional ID of the specific file version to copy.
     public init(parent: CopyFileRequestBodyParentField, name: String? = nil, version: String? = nil) {
         self.parent = parent

@@ -20,13 +20,13 @@ public class CopyFolderRequestBody: Codable, RawJSONReadable {
 
     /// An optional new name for the copied folder.
     /// 
-    /// There are some restrictions to the file name. Names containing
-    /// non-printable ASCII characters, forward and backward slashes
-    /// (`/`, `\`), as well as names with trailing spaces are
-    /// prohibited.
+    /// There are some restrictions to the folder name. Forward and
+    /// backward slashes (`/`, `\`) are automatically sanitized. For
+    /// example, a forward slash is replaced with an underscore (`_`).
     /// 
-    /// Additionally, the names `.` and `..` are
-    /// not allowed either.
+    /// Names containing non-printable ASCII characters, as well as
+    /// names with trailing spaces, are prohibited. Additionally, the
+    /// names `.` and `..` are not allowed either.
     public let name: String?
 
     /// Initializer for a CopyFolderRequestBody.
@@ -35,13 +35,13 @@ public class CopyFolderRequestBody: Codable, RawJSONReadable {
     ///   - parent: The destination folder to copy the folder to.
     ///   - name: An optional new name for the copied folder.
     ///     
-    ///     There are some restrictions to the file name. Names containing
-    ///     non-printable ASCII characters, forward and backward slashes
-    ///     (`/`, `\`), as well as names with trailing spaces are
-    ///     prohibited.
+    ///     There are some restrictions to the folder name. Forward and
+    ///     backward slashes (`/`, `\`) are automatically sanitized. For
+    ///     example, a forward slash is replaced with an underscore (`_`).
     ///     
-    ///     Additionally, the names `.` and `..` are
-    ///     not allowed either.
+    ///     Names containing non-printable ASCII characters, as well as
+    ///     names with trailing spaces, are prohibited. Additionally, the
+    ///     names `.` and `..` are not allowed either.
     public init(parent: CopyFolderRequestBodyParentField, name: String? = nil) {
         self.parent = parent
         self.name = name
