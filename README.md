@@ -33,6 +33,7 @@
   - [Version schedule](#version-schedule)
 - [Contributing](#contributing)
 - [FIPS 140-2 Compliance](#fips-140-2-compliance)
+- [Post-Quantum TLS](#post-quantum-tls)
 - [Questions, Bugs, and Feature Requests?](#questions-bugs-and-feature-requests)
 - [Copyright and License](#copyright-and-license)
 
@@ -240,6 +241,15 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 # FIPS 140-2 Compliance
 
 The Box iOS SDK uses the CommonCrypto library, which relies on Apple's corecrypto cryptographic module. This module has undergone multiple validations by the Cryptographic Module Validation Program (CMVP) and is confirmed to be compliant with FIPS 140-2 standards. For further information, please refer to [Apple's security certification](https://support.apple.com/en-gb/guide/certifications/apc30d0ed034/web) and [iOS security certifications](https://support.apple.com/en-gb/guide/certifications/apc3fa917cb49/1/web/1.0).
+
+# Post-Quantum TLS
+
+The SDK negotiates hybrid post-quantum key exchange (`X25519MLKEM768`) with Box over TLS 1.3 whenever the Apple platform's `URLSession` supports it. No SDK configuration is needed.
+Whether a connection is post-quantum protected depends on your OS version and on any settings that limit connections to TLS 1.2,
+such as a custom `URLSessionConfiguration` with `tlsMaximumSupportedProtocolVersion` set to `.TLSv12`.
+
+For OS requirements, settings to check, and how to verify negotiation, see the
+[post-quantum TLS guide](https://developer.box.com/guides/security/post-quantum-tls/).
 
 # Questions, Bugs, and Feature Requests?
 
