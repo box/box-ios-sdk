@@ -3,6 +3,7 @@ import Foundation
 public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case url
+        case access
         case effectiveAccess = "effective_access"
         case effectivePermission = "effective_permission"
         case isPasswordEnabled = "is_password_enabled"
@@ -12,7 +13,6 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
         case downloadUrl = "download_url"
         case vanityUrl = "vanity_url"
         case vanityName = "vanity_name"
-        case access
         case unsharedAt = "unshared_at"
         case permissions
     }
@@ -34,6 +34,17 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     /// This URL will continue to work even when a custom `vanity_url`
     /// has been set for this shared link.
     public let url: String
+
+    /// The access level for this shared link.
+    /// 
+    /// * `open` - provides access to this item to anyone with this link
+    /// * `company` - only provides access to this item to people the same company
+    /// * `collaborators` - only provides access to this item to people who are
+    ///    collaborators on this item
+    /// 
+    /// If this field is omitted when creating the shared link, the access level
+    /// will be set to the default access level specified by the enterprise admin.
+    public let access: WebLinkSharedLinkAccessField
 
     /// The effective access level for the shared link. This can be a more
     /// restrictive access level than the value in the `access` field when the
@@ -72,17 +83,6 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     /// The custom name of a shared link, as used in the `vanity_url` field.
     @CodableTriState public private(set) var vanityName: String?
 
-    /// The access level for this shared link.
-    /// 
-    /// * `open` - provides access to this item to anyone with this link
-    /// * `company` - only provides access to this item to people the same company
-    /// * `collaborators` - only provides access to this item to people who are
-    ///    collaborators on this item
-    /// 
-    /// If this field is omitted when creating the shared link, the access level
-    /// will be set to the default access level specified by the enterprise admin.
-    public let access: WebLinkSharedLinkAccessField?
-
     /// The date and time when this link will be unshared. This field can only be
     /// set by users with paid accounts.
     @CodableTriState public private(set) var unsharedAt: Date?
@@ -102,6 +102,15 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     ///     
     ///     This URL will continue to work even when a custom `vanity_url`
     ///     has been set for this shared link.
+    ///   - access: The access level for this shared link.
+    ///     
+    ///     * `open` - provides access to this item to anyone with this link
+    ///     * `company` - only provides access to this item to people the same company
+    ///     * `collaborators` - only provides access to this item to people who are
+    ///        collaborators on this item
+    ///     
+    ///     If this field is omitted when creating the shared link, the access level
+    ///     will be set to the default access level specified by the enterprise admin.
     ///   - effectiveAccess: The effective access level for the shared link. This can be a more
     ///     restrictive access level than the value in the `access` field when the
     ///     enterprise settings restrict the allowed access levels.
@@ -122,22 +131,14 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     ///   - vanityUrl: The "Custom URL" that can also be used to preview the item on Box.  Custom
     ///     URLs can only be created or modified in the Box Web application.
     ///   - vanityName: The custom name of a shared link, as used in the `vanity_url` field.
-    ///   - access: The access level for this shared link.
-    ///     
-    ///     * `open` - provides access to this item to anyone with this link
-    ///     * `company` - only provides access to this item to people the same company
-    ///     * `collaborators` - only provides access to this item to people who are
-    ///        collaborators on this item
-    ///     
-    ///     If this field is omitted when creating the shared link, the access level
-    ///     will be set to the default access level specified by the enterprise admin.
     ///   - unsharedAt: The date and time when this link will be unshared. This field can only be
     ///     set by users with paid accounts.
     ///   - permissions: Defines if this link allows a user to preview, edit, and download an item.
     ///     These permissions refer to the shared link only and
     ///     do not supersede permissions applied to the item itself.
-    public init(url: String, effectiveAccess: WebLinkSharedLinkEffectiveAccessField, effectivePermission: WebLinkSharedLinkEffectivePermissionField, isPasswordEnabled: Bool, downloadCount: Int64, previewCount: Int64, oneTimePasscode: WebLinkSharedLinkOneTimePasscodeField, downloadUrl: TriStateField<String> = nil, vanityUrl: TriStateField<String> = nil, vanityName: TriStateField<String> = nil, access: WebLinkSharedLinkAccessField? = nil, unsharedAt: TriStateField<Date> = nil, permissions: WebLinkSharedLinkPermissionsField? = nil) {
+    public init(url: String, access: WebLinkSharedLinkAccessField, effectiveAccess: WebLinkSharedLinkEffectiveAccessField, effectivePermission: WebLinkSharedLinkEffectivePermissionField, isPasswordEnabled: Bool, downloadCount: Int64, previewCount: Int64, oneTimePasscode: WebLinkSharedLinkOneTimePasscodeField, downloadUrl: TriStateField<String> = nil, vanityUrl: TriStateField<String> = nil, vanityName: TriStateField<String> = nil, unsharedAt: TriStateField<Date> = nil, permissions: WebLinkSharedLinkPermissionsField? = nil) {
         self.url = url
+        self.access = access
         self.effectiveAccess = effectiveAccess
         self.effectivePermission = effectivePermission
         self.isPasswordEnabled = isPasswordEnabled
@@ -147,7 +148,6 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
         self._downloadUrl = CodableTriState(state: downloadUrl)
         self._vanityUrl = CodableTriState(state: vanityUrl)
         self._vanityName = CodableTriState(state: vanityName)
-        self.access = access
         self._unsharedAt = CodableTriState(state: unsharedAt)
         self.permissions = permissions
     }
@@ -155,6 +155,7 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     required public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         url = try container.decode(String.self, forKey: .url)
+        access = try container.decode(WebLinkSharedLinkAccessField.self, forKey: .access)
         effectiveAccess = try container.decode(WebLinkSharedLinkEffectiveAccessField.self, forKey: .effectiveAccess)
         effectivePermission = try container.decode(WebLinkSharedLinkEffectivePermissionField.self, forKey: .effectivePermission)
         isPasswordEnabled = try container.decode(Bool.self, forKey: .isPasswordEnabled)
@@ -164,7 +165,6 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
         downloadUrl = try container.decodeIfPresent(String.self, forKey: .downloadUrl)
         vanityUrl = try container.decodeIfPresent(String.self, forKey: .vanityUrl)
         vanityName = try container.decodeIfPresent(String.self, forKey: .vanityName)
-        access = try container.decodeIfPresent(WebLinkSharedLinkAccessField.self, forKey: .access)
         unsharedAt = try container.decodeDateTimeIfPresent(forKey: .unsharedAt)
         permissions = try container.decodeIfPresent(WebLinkSharedLinkPermissionsField.self, forKey: .permissions)
     }
@@ -172,6 +172,7 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(url, forKey: .url)
+        try container.encode(access, forKey: .access)
         try container.encode(effectiveAccess, forKey: .effectiveAccess)
         try container.encode(effectivePermission, forKey: .effectivePermission)
         try container.encode(isPasswordEnabled, forKey: .isPasswordEnabled)
@@ -181,7 +182,6 @@ public class WebLinkSharedLinkField: Codable, RawJSONReadable {
         try container.encode(field: _downloadUrl.state, forKey: .downloadUrl)
         try container.encode(field: _vanityUrl.state, forKey: .vanityUrl)
         try container.encode(field: _vanityName.state, forKey: .vanityName)
-        try container.encodeIfPresent(access, forKey: .access)
         try container.encodeDateTime(field: _unsharedAt.state, forKey: .unsharedAt)
         try container.encodeIfPresent(permissions, forKey: .permissions)
     }
