@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [10.22.0](https://github.com/box/box-ios-sdk/compare/10.21.0...10.22.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* Make shared link access required in File, Folder, and WebLink models (box/box-openapi#634) (#1823)
+
+### Bug Fixes
+
+* Make shared link access required in File, Folder, and WebLink models (box/box-openapi[#634](https://github.com/box/box-ios-sdk/issues/634)) ([#1823](https://github.com/box/box-ios-sdk/issues/1823)) ([4f8323b](https://github.com/box/box-ios-sdk/commit/4f8323b8acc3091038eface1c8bf340ef817ef03))
+
 ## [10.21.0](https://github.com/box/box-ios-sdk/compare/10.20.0...10.21.0) (2026-12-03)
 
 
