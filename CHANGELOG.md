@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [6.22.0](https://github.com/box/box-ios-sdk/compare/6.21.0...6.22.0) (2026-12-11)
 
+
+### ⚠ BREAKING CHANGES
+
+* **boxsdkgen:** Require shared link `access` in file, folder, and web link schemas (box/box-openapi#634) (#1822)
+
+### Bug Fixes
+
+* **boxsdkgen:** Require shared link `access` in file, folder, and web link schemas ([box/box-openapi#634](https://github.com/box/box-openapi/pull/634)) ([#1822](https://github.com/box/box-ios-sdk/pull/1822)) ([0bc79fb](https://github.com/box/box-ios-sdk/commit/0bc79fb4ce578620465c9fe6d3442d161ae44b1e))
+
 ## [6.21.0](https://github.com/box/box-ios-sdk/compare/6.20.0...6.21.0) (2026-12-02)
 
 
