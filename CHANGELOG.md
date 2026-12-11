@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.22.0](https://github.com/box/box-ios-sdk/compare/6.21.0...6.22.0) (2026-12-11)
+
 ## [6.21.0](https://github.com/box/box-ios-sdk/compare/6.20.0...6.21.0) (2026-12-02)
 
 
