@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to create a new shuttle path mapping.
+/// The request body used to create a new Shuttle path mapping.
 public class ShuttlePathMappingCreateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case jobId = "job_id"
@@ -18,7 +18,7 @@ public class ShuttlePathMappingCreateRequestV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier of the shuttle job this mapping belongs to.
+    /// The unique identifier of the Shuttle job this mapping belongs to.
     public let jobId: String
 
     public let source: ShuttlePathMappingLocationInputV2026R0
@@ -34,7 +34,7 @@ public class ShuttlePathMappingCreateRequestV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttlePathMappingCreateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - jobId: The unique identifier of the shuttle job this mapping belongs to.
+    ///   - jobId: The unique identifier of the Shuttle job this mapping belongs to.
     ///   - source: 
     ///   - isPathSkipped: Whether this source path should be skipped during the migration.
     ///     Defaults to `false`.

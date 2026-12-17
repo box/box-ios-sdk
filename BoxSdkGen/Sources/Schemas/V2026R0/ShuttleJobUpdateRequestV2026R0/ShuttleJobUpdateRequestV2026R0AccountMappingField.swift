@@ -17,7 +17,7 @@ public class ShuttleJobUpdateRequestV2026R0AccountMappingField: Codable, RawJSON
     }
 
 
-    /// Whether account mapping is enabled for the shuttle job.
+    /// Whether account mapping is enabled for the Shuttle job.
     public let isEnabled: Bool?
 
     /// The strategy used to resolve permission conflicts. `null` when
@@ -33,7 +33,7 @@ public class ShuttleJobUpdateRequestV2026R0AccountMappingField: Codable, RawJSON
     /// Initializer for a ShuttleJobUpdateRequestV2026R0AccountMappingField.
     ///
     /// - Parameters:
-    ///   - isEnabled: Whether account mapping is enabled for the shuttle job.
+    ///   - isEnabled: Whether account mapping is enabled for the Shuttle job.
     ///   - permissionConflictStrategy: The strategy used to resolve permission conflicts. `null` when
     ///     unset.
     ///   - areExternalSharesMapped: Whether external shares are mapped during the migration.

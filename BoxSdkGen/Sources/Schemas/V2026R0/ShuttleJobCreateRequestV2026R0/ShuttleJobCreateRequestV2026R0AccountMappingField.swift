@@ -17,7 +17,7 @@ public class ShuttleJobCreateRequestV2026R0AccountMappingField: Codable, RawJSON
     }
 
 
-    /// Whether account mapping is enabled for the shuttle job. Defaults to
+    /// Whether account mapping is enabled for the Shuttle job. Defaults to
     /// `false` when `account_mapping` is omitted on create.
     public let isEnabled: Bool?
 
@@ -34,7 +34,7 @@ public class ShuttleJobCreateRequestV2026R0AccountMappingField: Codable, RawJSON
     /// Initializer for a ShuttleJobCreateRequestV2026R0AccountMappingField.
     ///
     /// - Parameters:
-    ///   - isEnabled: Whether account mapping is enabled for the shuttle job. Defaults to
+    ///   - isEnabled: Whether account mapping is enabled for the Shuttle job. Defaults to
     ///     `false` when `account_mapping` is omitted on create.
     ///   - permissionConflictStrategy: The strategy used to resolve permission conflicts. `null` when
     ///     unset.

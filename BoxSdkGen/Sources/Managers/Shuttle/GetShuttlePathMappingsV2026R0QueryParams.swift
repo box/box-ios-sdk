@@ -1,7 +1,7 @@
 import Foundation
 
 public class GetShuttlePathMappingsV2026R0QueryParams {
-    /// The unique identifier of the shuttle job whose path mappings to list.
+    /// The unique identifier of the Shuttle job whose path mappings to list.
     public let jobId: String
 
     /// Defines the position marker at which to begin returning results. This is
@@ -16,7 +16,7 @@ public class GetShuttlePathMappingsV2026R0QueryParams {
     /// Initializer for a GetShuttlePathMappingsV2026R0QueryParams.
     ///
     /// - Parameters:
-    ///   - jobId: The unique identifier of the shuttle job whose path mappings to list.
+    ///   - jobId: The unique identifier of the Shuttle job whose path mappings to list.
     ///   - marker: Defines the position marker at which to begin returning results. This is
     ///     used when paginating using marker-based pagination.
     ///     

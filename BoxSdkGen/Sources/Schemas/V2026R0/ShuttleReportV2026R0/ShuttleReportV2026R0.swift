@@ -1,6 +1,6 @@
 import Foundation
 
-/// A report generated asynchronously for a shuttle job run. Keep polling
+/// A report generated asynchronously for a Shuttle job run. Keep polling
 /// while `status` is `pending` or `processing`. Stop when `status` is
 /// `complete`, `failed`, `canceled`, or `unknown`. The generated Box file
 /// or folder is `null` until generation finishes.
@@ -27,10 +27,10 @@ public class ShuttleReportV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle report.
+    /// The unique identifier for the Shuttle report.
     public let id: String
 
-    /// The unique identifier of the shuttle run this report was generated
+    /// The unique identifier of the Shuttle run this report was generated
     /// for.
     public let runId: String
 
@@ -76,8 +76,8 @@ public class ShuttleReportV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleReportV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle report.
-    ///   - runId: The unique identifier of the shuttle run this report was generated
+    ///   - id: The unique identifier for the Shuttle report.
+    ///   - runId: The unique identifier of the Shuttle run this report was generated
     ///     for.
     ///   - status: The generation status of the report. This is an open string whose set
     ///     of values is expected to grow; the currently documented values include

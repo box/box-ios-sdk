@@ -1,6 +1,6 @@
 import Foundation
 
-/// The installation credentials issued for a Windows shuttle system. The
+/// The installation credentials issued for a Windows Shuttle system. The
 /// registration token is pasted into the Windows agent installer to register
 /// the agent with its system.
 public class ShuttleAgentCredentialsV2026R0: Codable, RawJSONReadable {

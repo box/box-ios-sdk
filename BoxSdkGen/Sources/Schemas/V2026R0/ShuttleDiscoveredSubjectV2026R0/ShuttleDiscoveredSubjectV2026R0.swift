@@ -24,7 +24,7 @@ public class ShuttleDiscoveredSubjectV2026R0: Codable, RawJSONReadable {
     /// The unique identifier for the discovered subject.
     public let id: String
 
-    /// The unique identifier of the shuttle job this subject belongs to.
+    /// The unique identifier of the Shuttle job this subject belongs to.
     public let jobId: String
 
     /// The scan revision this discovered subject belongs to.
@@ -43,7 +43,7 @@ public class ShuttleDiscoveredSubjectV2026R0: Codable, RawJSONReadable {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the discovered subject.
-    ///   - jobId: The unique identifier of the shuttle job this subject belongs to.
+    ///   - jobId: The unique identifier of the Shuttle job this subject belongs to.
     ///   - revision: The scan revision this discovered subject belongs to.
     ///   - source: 
     ///   - type: The value will always be `shuttle_discovered_subject`.

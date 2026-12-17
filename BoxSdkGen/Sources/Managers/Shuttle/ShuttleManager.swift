@@ -10,7 +10,7 @@ public class ShuttleManager {
         self.networkSession = networkSession
     }
 
-    /// Returns a paginated list of shuttle systems accessible to the
+    /// Returns a paginated list of Shuttle systems accessible to the
     /// authenticated user.
     ///
     /// - Parameters:
@@ -25,7 +25,7 @@ public class ShuttleManager {
         return try ShuttleSystemsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Creates a new shuttle system. Only Windows agent systems can be created
+    /// Creates a new Shuttle system. Only Windows agent systems can be created
     /// through the public API; other system types must be configured through the
     /// Shuttle application.
     ///
@@ -40,11 +40,11 @@ public class ShuttleManager {
         return try ShuttleSystemV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns details for a single shuttle system identified by its ID,
+    /// Returns details for a single Shuttle system identified by its ID,
     /// including its type and connection state.
     ///
     /// - Parameters:
-    ///   - shuttleSystemId: The unique identifier for the shuttle system.
+    ///   - shuttleSystemId: The unique identifier for the Shuttle system.
     ///     Example: "6a315c0754833bfc5df067bf"
     ///   - headers: Headers of getShuttleSystemByIdV2026R0 method
     /// - Returns: The `ShuttleSystemV2026R0`.
@@ -55,11 +55,11 @@ public class ShuttleManager {
         return try ShuttleSystemV2026R0.deserialize(from: response.data!)
     }
 
-    /// Updates the mutable properties of an existing shuttle system identified by
+    /// Updates the mutable properties of an existing Shuttle system identified by
     /// its ID. Only the fields supplied in the request body are changed.
     ///
     /// - Parameters:
-    ///   - shuttleSystemId: The unique identifier for the shuttle system.
+    ///   - shuttleSystemId: The unique identifier for the Shuttle system.
     ///     Example: "6a315c0754833bfc5df067bf"
     ///   - requestBody: Request body of updateShuttleSystemByIdV2026R0 method
     ///   - headers: Headers of updateShuttleSystemByIdV2026R0 method
@@ -71,11 +71,11 @@ public class ShuttleManager {
         return try ShuttleSystemV2026R0.deserialize(from: response.data!)
     }
 
-    /// Permanently deletes the shuttle system identified by its ID. This does not
+    /// Permanently deletes the Shuttle system identified by its ID. This does not
     /// affect content that has already been migrated.
     ///
     /// - Parameters:
-    ///   - shuttleSystemId: The unique identifier for the shuttle system.
+    ///   - shuttleSystemId: The unique identifier for the Shuttle system.
     ///     Example: "6a315c0754833bfc5df067bf"
     ///   - headers: Headers of deleteShuttleSystemByIdV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -84,12 +84,12 @@ public class ShuttleManager {
         let response: FetchResponse = try await self.networkSession.networkClient.fetch(options: FetchOptions(url: "\(self.networkSession.baseUrls.baseUrl)\("/2.0/shuttle_systems/")\(Utils.Strings.toString(value: shuttleSystemId)!)", method: "DELETE", headers: headersMap, responseFormat: ResponseFormat.noContent, auth: self.auth, networkSession: self.networkSession))
     }
 
-    /// Issues a new installation token for the Windows shuttle system identified
+    /// Issues a new installation token for the Windows Shuttle system identified
     /// by its ID. Paste the returned token into the Windows agent installer to
     /// register the agent with this system.
     ///
     /// - Parameters:
-    ///   - shuttleSystemId: The unique identifier for the shuttle system.
+    ///   - shuttleSystemId: The unique identifier for the Shuttle system.
     ///     Example: "6a315c0754833bfc5df067bf"
     ///   - headers: Headers of createShuttleSystemIssueRegistrationTokenV2026R0 method
     /// - Returns: The `ShuttleAgentCredentialsV2026R0`.
@@ -100,7 +100,7 @@ public class ShuttleManager {
         return try ShuttleAgentCredentialsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns a paginated list of shuttle jobs accessible to the authenticated
+    /// Returns a paginated list of Shuttle jobs accessible to the authenticated
     /// user.
     ///
     /// - Parameters:
@@ -115,7 +115,7 @@ public class ShuttleManager {
         return try ShuttleJobsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Creates a new shuttle job that describes a migration from the given source
+    /// Creates a new Shuttle job that describes a migration from the given source
     /// system into Box.
     ///
     /// - Parameters:
@@ -129,11 +129,11 @@ public class ShuttleManager {
         return try ShuttleJobV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns details for a single shuttle job identified by its ID, including
+    /// Returns details for a single Shuttle job identified by its ID, including
     /// its current state, mapping-preparation state, and configured source system.
     ///
     /// - Parameters:
-    ///   - shuttleJobId: The unique identifier for the shuttle job.
+    ///   - shuttleJobId: The unique identifier for the Shuttle job.
     ///     Example: "6a3ba68e810d9156194530a1"
     ///   - headers: Headers of getShuttleJobByIdV2026R0 method
     /// - Returns: The `ShuttleJobV2026R0`.
@@ -144,11 +144,11 @@ public class ShuttleManager {
         return try ShuttleJobV2026R0.deserialize(from: response.data!)
     }
 
-    /// Updates the mutable properties of an existing shuttle job identified by its
+    /// Updates the mutable properties of an existing Shuttle job identified by its
     /// ID. Only the fields supplied in the request body are changed.
     ///
     /// - Parameters:
-    ///   - shuttleJobId: The unique identifier for the shuttle job.
+    ///   - shuttleJobId: The unique identifier for the Shuttle job.
     ///     Example: "6a3ba68e810d9156194530a1"
     ///   - requestBody: Request body of updateShuttleJobByIdV2026R0 method
     ///   - headers: Headers of updateShuttleJobByIdV2026R0 method
@@ -160,11 +160,11 @@ public class ShuttleManager {
         return try ShuttleJobV2026R0.deserialize(from: response.data!)
     }
 
-    /// Permanently deletes the shuttle job identified by its ID. This does not
+    /// Permanently deletes the Shuttle job identified by its ID. This does not
     /// affect content that has already been migrated.
     ///
     /// - Parameters:
-    ///   - shuttleJobId: The unique identifier for the shuttle job.
+    ///   - shuttleJobId: The unique identifier for the Shuttle job.
     ///     Example: "6a3ba68e810d9156194530a1"
     ///   - headers: Headers of deleteShuttleJobByIdV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -177,7 +177,7 @@ public class ShuttleManager {
     /// simulation mode.
     ///
     /// - Parameters:
-    ///   - shuttleJobId: The unique identifier for the shuttle job.
+    ///   - shuttleJobId: The unique identifier for the Shuttle job.
     ///     Example: "6a3ba68e810d9156194530a1"
     ///   - requestBody: Request body of createShuttleJobStartV2026R0 method
     ///   - headers: Headers of createShuttleJobStartV2026R0 method
@@ -187,12 +187,12 @@ public class ShuttleManager {
         let response: FetchResponse = try await self.networkSession.networkClient.fetch(options: FetchOptions(url: "\(self.networkSession.baseUrls.baseUrl)\("/2.0/shuttle_jobs/")\(Utils.Strings.toString(value: shuttleJobId)!)\("/start")", method: "POST", headers: headersMap, data: requestBody != nil ? try requestBody.serialize() : nil, contentType: "application/json", responseFormat: ResponseFormat.noContent, auth: self.auth, networkSession: self.networkSession))
     }
 
-    /// Stops a running shuttle job identified by its ID. Any work already in
+    /// Stops a running Shuttle job identified by its ID. Any work already in
     /// progress is allowed to finish before the job transitions to a stopped
     /// state.
     ///
     /// - Parameters:
-    ///   - shuttleJobId: The unique identifier for the shuttle job.
+    ///   - shuttleJobId: The unique identifier for the Shuttle job.
     ///     Example: "6a3ba68e810d9156194530a1"
     ///   - headers: Headers of createShuttleJobStopV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -205,7 +205,7 @@ public class ShuttleManager {
     /// relevant when account mapping is enabled.
     ///
     /// - Parameters:
-    ///   - shuttleJobId: The unique identifier for the shuttle job.
+    ///   - shuttleJobId: The unique identifier for the Shuttle job.
     ///     Example: "6a3ba68e810d9156194530a1"
     ///   - headers: Headers of createShuttleJobPrepareMigrationV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -214,7 +214,7 @@ public class ShuttleManager {
         let response: FetchResponse = try await self.networkSession.networkClient.fetch(options: FetchOptions(url: "\(self.networkSession.baseUrls.baseUrl)\("/2.0/shuttle_jobs/")\(Utils.Strings.toString(value: shuttleJobId)!)\("/prepare_migration")", method: "POST", headers: headersMap, responseFormat: ResponseFormat.noContent, auth: self.auth, networkSession: self.networkSession))
     }
 
-    /// Returns a paginated list of runs for the shuttle job identified by
+    /// Returns a paginated list of runs for the Shuttle job identified by
     /// `job_id`.
     ///
     /// - Parameters:
@@ -229,11 +229,11 @@ public class ShuttleManager {
         return try ShuttleRunsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns details for a single shuttle run identified by its ID, including
+    /// Returns details for a single Shuttle run identified by its ID, including
     /// its mode, state, timing, and transfer statistics.
     ///
     /// - Parameters:
-    ///   - shuttleRunId: The unique identifier for the shuttle run, in the form
+    ///   - shuttleRunId: The unique identifier for the Shuttle run, in the form
     ///     `{job_id}:{run_number}`.
     ///     Example: "6a3ba68e810d9156194530a1:42"
     ///   - headers: Headers of getShuttleRunByIdV2026R0 method
@@ -245,7 +245,7 @@ public class ShuttleManager {
         return try ShuttleRunV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns a paginated list of schedules for the shuttle job identified by
+    /// Returns a paginated list of schedules for the Shuttle job identified by
     /// `job_id`.
     ///
     /// - Parameters:
@@ -260,7 +260,7 @@ public class ShuttleManager {
         return try ShuttleJobSchedulesV2026R0.deserialize(from: response.data!)
     }
 
-    /// Creates a schedule that starts runs of the shuttle job identified by
+    /// Creates a schedule that starts runs of the Shuttle job identified by
     /// `job_id`. The schedule starts a run either at a wall-clock time or after
     /// another job's run meets a condition. Schedules cannot start a run in
     /// `scan` mode.
@@ -276,10 +276,10 @@ public class ShuttleManager {
         return try ShuttleJobScheduleV2026R0.deserialize(from: response.data!)
     }
 
-    /// Retrieves the shuttle job schedule identified by its ID.
+    /// Retrieves the Shuttle job schedule identified by its ID.
     ///
     /// - Parameters:
-    ///   - shuttleJobScheduleId: The unique identifier for the shuttle job schedule.
+    ///   - shuttleJobScheduleId: The unique identifier for the Shuttle job schedule.
     ///     Example: "7c1ba68e810d9156194530b2"
     ///   - headers: Headers of getShuttleJobScheduleByIdV2026R0 method
     /// - Returns: The `ShuttleJobScheduleV2026R0`.
@@ -290,12 +290,12 @@ public class ShuttleManager {
         return try ShuttleJobScheduleV2026R0.deserialize(from: response.data!)
     }
 
-    /// Updates the mutable properties of an existing shuttle job schedule
+    /// Updates the mutable properties of an existing Shuttle job schedule
     /// identified by its ID. Only the fields supplied in the request body are
     /// changed. The owning job cannot be changed.
     ///
     /// - Parameters:
-    ///   - shuttleJobScheduleId: The unique identifier for the shuttle job schedule.
+    ///   - shuttleJobScheduleId: The unique identifier for the Shuttle job schedule.
     ///     Example: "7c1ba68e810d9156194530b2"
     ///   - requestBody: Request body of updateShuttleJobScheduleByIdV2026R0 method
     ///   - headers: Headers of updateShuttleJobScheduleByIdV2026R0 method
@@ -307,11 +307,11 @@ public class ShuttleManager {
         return try ShuttleJobScheduleV2026R0.deserialize(from: response.data!)
     }
 
-    /// Permanently deletes the shuttle job schedule identified by its ID. This
+    /// Permanently deletes the Shuttle job schedule identified by its ID. This
     /// does not affect runs that have already started.
     ///
     /// - Parameters:
-    ///   - shuttleJobScheduleId: The unique identifier for the shuttle job schedule.
+    ///   - shuttleJobScheduleId: The unique identifier for the Shuttle job schedule.
     ///     Example: "7c1ba68e810d9156194530b2"
     ///   - headers: Headers of deleteShuttleJobScheduleByIdV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -320,7 +320,7 @@ public class ShuttleManager {
         let response: FetchResponse = try await self.networkSession.networkClient.fetch(options: FetchOptions(url: "\(self.networkSession.baseUrls.baseUrl)\("/2.0/shuttle_job_schedules/")\(Utils.Strings.toString(value: shuttleJobScheduleId)!)", method: "DELETE", headers: headersMap, responseFormat: ResponseFormat.noContent, auth: self.auth, networkSession: self.networkSession))
     }
 
-    /// Returns a paginated list of path mappings for the shuttle job identified
+    /// Returns a paginated list of path mappings for the Shuttle job identified
     /// by `job_id`.
     ///
     /// - Parameters:
@@ -336,7 +336,7 @@ public class ShuttleManager {
     }
 
     /// Creates a path mapping that connects a source location on the migrated
-    /// system to a destination in Box for the given shuttle job.
+    /// system to a destination in Box for the given Shuttle job.
     ///
     /// - Parameters:
     ///   - requestBody: Request body of createShuttlePathMappingV2026R0 method
@@ -349,11 +349,11 @@ public class ShuttleManager {
         return try ShuttlePathMappingV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns details for a single shuttle path mapping identified by its ID,
+    /// Returns details for a single Shuttle path mapping identified by its ID,
     /// including the source location and destination, if any.
     ///
     /// - Parameters:
-    ///   - shuttlePathMappingId: The unique identifier for the shuttle path mapping.
+    ///   - shuttlePathMappingId: The unique identifier for the Shuttle path mapping.
     ///     Example: "6a3ba7a24ea17bc9461eeacd"
     ///   - headers: Headers of getShuttlePathMappingByIdV2026R0 method
     /// - Returns: The `ShuttlePathMappingV2026R0`.
@@ -364,12 +364,12 @@ public class ShuttleManager {
         return try ShuttlePathMappingV2026R0.deserialize(from: response.data!)
     }
 
-    /// Updates the mutable properties of an existing shuttle path mapping
+    /// Updates the mutable properties of an existing Shuttle path mapping
     /// identified by its ID. Only the fields supplied in the request body are
     /// changed.
     ///
     /// - Parameters:
-    ///   - shuttlePathMappingId: The unique identifier for the shuttle path mapping.
+    ///   - shuttlePathMappingId: The unique identifier for the Shuttle path mapping.
     ///     Example: "6a3ba7a24ea17bc9461eeacd"
     ///   - requestBody: Request body of updateShuttlePathMappingByIdV2026R0 method
     ///   - headers: Headers of updateShuttlePathMappingByIdV2026R0 method
@@ -381,11 +381,11 @@ public class ShuttleManager {
         return try ShuttlePathMappingV2026R0.deserialize(from: response.data!)
     }
 
-    /// Permanently deletes the shuttle path mapping identified by its ID. This
+    /// Permanently deletes the Shuttle path mapping identified by its ID. This
     /// does not affect content that has already been migrated.
     ///
     /// - Parameters:
-    ///   - shuttlePathMappingId: The unique identifier for the shuttle path mapping.
+    ///   - shuttlePathMappingId: The unique identifier for the Shuttle path mapping.
     ///     Example: "6a3ba7a24ea17bc9461eeacd"
     ///   - headers: Headers of deleteShuttlePathMappingByIdV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -458,7 +458,7 @@ public class ShuttleManager {
         let response: FetchResponse = try await self.networkSession.networkClient.fetch(options: FetchOptions(url: "\(self.networkSession.baseUrls.baseUrl)\("/2.0/shuttle_subject_mapping_imports")", method: "POST", headers: headersMap, data: try requestBody.serialize(), contentType: "application/json", responseFormat: ResponseFormat.noContent, auth: self.auth, networkSession: self.networkSession))
     }
 
-    /// Returns a paginated list of subject mappings for the shuttle job identified
+    /// Returns a paginated list of subject mappings for the Shuttle job identified
     /// by `job_id`.
     ///
     /// - Parameters:
@@ -474,7 +474,7 @@ public class ShuttleManager {
     }
 
     /// Creates a subject mapping that connects a discovered source subject to a
-    /// Box user or group for the given shuttle job.
+    /// Box user or group for the given Shuttle job.
     ///
     /// - Parameters:
     ///   - requestBody: Request body of createShuttleSubjectMappingV2026R0 method
@@ -487,11 +487,11 @@ public class ShuttleManager {
         return try ShuttleSubjectMappingV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns details for a single shuttle subject mapping identified by its ID,
+    /// Returns details for a single Shuttle subject mapping identified by its ID,
     /// including the source subject and Box target, if any.
     ///
     /// - Parameters:
-    ///   - shuttleSubjectMappingId: The unique identifier for the shuttle subject mapping.
+    ///   - shuttleSubjectMappingId: The unique identifier for the Shuttle subject mapping.
     ///     Example: "6a3ba7b12ea17bc9461eeace"
     ///   - headers: Headers of getShuttleSubjectMappingByIdV2026R0 method
     /// - Returns: The `ShuttleSubjectMappingV2026R0`.
@@ -502,12 +502,12 @@ public class ShuttleManager {
         return try ShuttleSubjectMappingV2026R0.deserialize(from: response.data!)
     }
 
-    /// Updates the mutable properties of an existing shuttle subject mapping
+    /// Updates the mutable properties of an existing Shuttle subject mapping
     /// identified by its ID. Only the fields supplied in the request body are
     /// changed.
     ///
     /// - Parameters:
-    ///   - shuttleSubjectMappingId: The unique identifier for the shuttle subject mapping.
+    ///   - shuttleSubjectMappingId: The unique identifier for the Shuttle subject mapping.
     ///     Example: "6a3ba7b12ea17bc9461eeace"
     ///   - requestBody: Request body of updateShuttleSubjectMappingByIdV2026R0 method
     ///   - headers: Headers of updateShuttleSubjectMappingByIdV2026R0 method
@@ -519,10 +519,10 @@ public class ShuttleManager {
         return try ShuttleSubjectMappingV2026R0.deserialize(from: response.data!)
     }
 
-    /// Permanently deletes the shuttle subject mapping identified by its ID.
+    /// Permanently deletes the Shuttle subject mapping identified by its ID.
     ///
     /// - Parameters:
-    ///   - shuttleSubjectMappingId: The unique identifier for the shuttle subject mapping.
+    ///   - shuttleSubjectMappingId: The unique identifier for the Shuttle subject mapping.
     ///     Example: "6a3ba7b12ea17bc9461eeace"
     ///   - headers: Headers of deleteShuttleSubjectMappingByIdV2026R0 method
     /// - Throws: The `GeneralError`.
@@ -532,7 +532,7 @@ public class ShuttleManager {
     }
 
     /// Returns a paginated list of subjects discovered on the source system for
-    /// the shuttle job identified by `job_id`.
+    /// the Shuttle job identified by `job_id`.
     ///
     /// - Parameters:
     ///   - queryParams: Query parameters of getShuttleDiscoveredSubjectsV2026R0 method
@@ -546,7 +546,7 @@ public class ShuttleManager {
         return try ShuttleDiscoveredSubjectsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns a paginated list of source or target path entries for a shuttle
+    /// Returns a paginated list of source or target path entries for a Shuttle
     /// job. Call with only `job_id` and `side` to list the roots, then browse one
     /// level at a time using `path`, `path_id`, or both. Each entry includes
     /// `path`, `path_id`, `is_directory`, and a `scope` object (`account` or
@@ -565,7 +565,7 @@ public class ShuttleManager {
         return try ShuttlePathEntriesV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns a paginated list of mapping errors for a shuttle job. Only the latest
+    /// Returns a paginated list of mapping errors for a Shuttle job. Only the latest
     /// record for each error is returned. The revision field identifies the mapping
     /// revision in which that error was generated.
     ///
@@ -581,7 +581,7 @@ public class ShuttleManager {
         return try ShuttleMappingErrorsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns a paginated list of reports generated for the shuttle run
+    /// Returns a paginated list of reports generated for the Shuttle run
     /// identified by `run_id`.
     ///
     /// - Parameters:
@@ -596,7 +596,7 @@ public class ShuttleManager {
         return try ShuttleReportsV2026R0.deserialize(from: response.data!)
     }
 
-    /// Requests asynchronous generation of a report for a shuttle run. The
+    /// Requests asynchronous generation of a report for a Shuttle run. The
     /// report is returned immediately in `pending` or `processing` status.
     /// Poll `GET /shuttle_reports/{shuttle_report_id}` while `status` is
     /// `pending` or `processing`. Stop when `status` is `complete`, `failed`,
@@ -614,12 +614,12 @@ public class ShuttleManager {
         return try ShuttleReportV2026R0.deserialize(from: response.data!)
     }
 
-    /// Returns details for a single shuttle report identified by its ID,
+    /// Returns details for a single Shuttle report identified by its ID,
     /// including generation status and, once generation finishes, the Box
     /// output reference.
     ///
     /// - Parameters:
-    ///   - shuttleReportId: The unique identifier for the shuttle report.
+    ///   - shuttleReportId: The unique identifier for the Shuttle report.
     ///     Example: "6a3ba8d14f2c91e8370b4d12"
     ///   - headers: Headers of getShuttleReportByIdV2026R0 method
     /// - Returns: The `ShuttleReportV2026R0`.

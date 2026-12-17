@@ -1,6 +1,6 @@
 import Foundation
 
-/// When a shuttle job schedule should start a run. Exactly one trigger
+/// When a Shuttle job schedule should start a run. Exactly one trigger
 /// variant is present, discriminated by `type`.
 public enum ShuttleJobScheduleTriggerV2026R0: Codable {
     case shuttleJobScheduleTriggerByTimeV2026R0(ShuttleJobScheduleTriggerByTimeV2026R0)
