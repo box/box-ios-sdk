@@ -1,6 +1,6 @@
 import Foundation
 
-/// A historical instance of a shuttle job run. A run is created each time
+/// A historical instance of a Shuttle job run. A run is created each time
 /// a job is started. Run IDs have the form `{job_id}:{run_number}`.
 public class ShuttleRunV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
@@ -26,11 +26,11 @@ public class ShuttleRunV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle run, in the form
+    /// The unique identifier for the Shuttle run, in the form
     /// `{job_id}:{run_number}`.
     public let id: String
 
-    /// The unique identifier of the shuttle job this run belongs to.
+    /// The unique identifier of the Shuttle job this run belongs to.
     public let jobId: String
 
     /// The mode the run was started in. This is an open string whose set of
@@ -39,7 +39,7 @@ public class ShuttleRunV2026R0: Codable, RawJSONReadable {
     /// should treat any value they do not recognize as `unknown`.
     public let runMode: String
 
-    /// The current state of the shuttle run. This is an open string whose set
+    /// The current state of the Shuttle run. This is an open string whose set
     /// of values is expected to grow; the currently documented values include
     /// `running`, `stopping`, `completed`, `completed_with_errors`, `stopped`,
     /// `failed`, `timed_out`, and `unknown`. Clients should treat any value
@@ -77,14 +77,14 @@ public class ShuttleRunV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleRunV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle run, in the form
+    ///   - id: The unique identifier for the Shuttle run, in the form
     ///     `{job_id}:{run_number}`.
-    ///   - jobId: The unique identifier of the shuttle job this run belongs to.
+    ///   - jobId: The unique identifier of the Shuttle job this run belongs to.
     ///   - runMode: The mode the run was started in. This is an open string whose set of
     ///     values is expected to grow; the currently documented values include
     ///     `transfer`, `simulation`, `analysis`, `scan`, and `unknown`. Clients
     ///     should treat any value they do not recognize as `unknown`.
-    ///   - state: The current state of the shuttle run. This is an open string whose set
+    ///   - state: The current state of the Shuttle run. This is an open string whose set
     ///     of values is expected to grow; the currently documented values include
     ///     `running`, `stopping`, `completed`, `completed_with_errors`, `stopped`,
     ///     `failed`, `timed_out`, and `unknown`. Clients should treat any value
