@@ -1,6 +1,6 @@
 import Foundation
 
-/// A standard representation of a shuttle job. A shuttle job describes a
+/// A standard representation of a Shuttle job. A Shuttle job describes a
 /// migration of content from a source system into Box, including its current
 /// state, mapping-preparation state, and mapping configuration.
 public class ShuttleJobV2026R0: Codable, RawJSONReadable {
@@ -27,16 +27,16 @@ public class ShuttleJobV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle job.
+    /// The unique identifier for the Shuttle job.
     public let id: String
 
-    /// The human-readable name of the shuttle job.
+    /// The human-readable name of the Shuttle job.
     public let name: String
 
-    /// The type of work the shuttle job performs.
+    /// The type of work the Shuttle job performs.
     public let jobType: ShuttleJobV2026R0JobTypeField
 
-    /// The current state of the shuttle job. This is an open string whose set
+    /// The current state of the Shuttle job. This is an open string whose set
     /// of values is expected to grow; the currently documented values include
     /// `created`, `started`, `stopped`, `completed`, `failed`, `invalid`, and
     /// `unknown`. Clients should treat any value they do not recognize as
@@ -60,32 +60,32 @@ public class ShuttleJobV2026R0: Codable, RawJSONReadable {
     /// change.
     public let mappingState: String
 
-    /// The source system the shuttle job migrates content from.
+    /// The source system the Shuttle job migrates content from.
     public let sourceSystem: ShuttleJobV2026R0SourceSystemField
 
     /// The value will always be `shuttle_job`.
     public let type: ShuttleJobV2026R0TypeField
 
-    /// An optional free-form comment describing the shuttle job.
+    /// An optional free-form comment describing the Shuttle job.
     @CodableTriState public private(set) var comment: String?
 
     /// The account mapping configuration that controls how source identities
     /// and permissions are translated into Box.
     public let accountMapping: ShuttleJobV2026R0AccountMappingField?
 
-    /// A list of free-form tags associated with the shuttle job.
+    /// A list of free-form tags associated with the Shuttle job.
     public let tags: [String]?
 
-    /// The tunable settings that control how the shuttle job runs.
+    /// The tunable settings that control how the Shuttle job runs.
     public let settings: ShuttleJobV2026R0SettingsField?
 
     /// Initializer for a ShuttleJobV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle job.
-    ///   - name: The human-readable name of the shuttle job.
-    ///   - jobType: The type of work the shuttle job performs.
-    ///   - state: The current state of the shuttle job. This is an open string whose set
+    ///   - id: The unique identifier for the Shuttle job.
+    ///   - name: The human-readable name of the Shuttle job.
+    ///   - jobType: The type of work the Shuttle job performs.
+    ///   - state: The current state of the Shuttle job. This is an open string whose set
     ///     of values is expected to grow; the currently documented values include
     ///     `created`, `started`, `stopped`, `completed`, `failed`, `invalid`, and
     ///     `unknown`. Clients should treat any value they do not recognize as
@@ -105,13 +105,13 @@ public class ShuttleJobV2026R0: Codable, RawJSONReadable {
     ///     was rejected or failed and the subject mappings have not been changed
     ///     since; it clears on the next import or the next manual subject-mapping
     ///     change.
-    ///   - sourceSystem: The source system the shuttle job migrates content from.
+    ///   - sourceSystem: The source system the Shuttle job migrates content from.
     ///   - type: The value will always be `shuttle_job`.
-    ///   - comment: An optional free-form comment describing the shuttle job.
+    ///   - comment: An optional free-form comment describing the Shuttle job.
     ///   - accountMapping: The account mapping configuration that controls how source identities
     ///     and permissions are translated into Box.
-    ///   - tags: A list of free-form tags associated with the shuttle job.
-    ///   - settings: The tunable settings that control how the shuttle job runs.
+    ///   - tags: A list of free-form tags associated with the Shuttle job.
+    ///   - settings: The tunable settings that control how the Shuttle job runs.
     public init(id: String, name: String, jobType: ShuttleJobV2026R0JobTypeField, state: String, mappingState: String, sourceSystem: ShuttleJobV2026R0SourceSystemField, type: ShuttleJobV2026R0TypeField = ShuttleJobV2026R0TypeField.shuttleJob, comment: TriStateField<String> = nil, accountMapping: ShuttleJobV2026R0AccountMappingField? = nil, tags: [String]? = nil, settings: ShuttleJobV2026R0SettingsField? = nil) {
         self.id = id
         self.name = name

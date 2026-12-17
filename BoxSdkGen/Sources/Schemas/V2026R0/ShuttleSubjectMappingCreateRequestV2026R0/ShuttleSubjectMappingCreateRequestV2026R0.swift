@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to create a new shuttle subject mapping.
+/// The request body used to create a new Shuttle subject mapping.
 public class ShuttleSubjectMappingCreateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case jobId = "job_id"
@@ -19,7 +19,7 @@ public class ShuttleSubjectMappingCreateRequestV2026R0: Codable, RawJSONReadable
     }
 
 
-    /// The unique identifier of the shuttle job this mapping belongs to.
+    /// The unique identifier of the Shuttle job this mapping belongs to.
     public let jobId: String
 
     /// The unique identifier of the discovered subject to map.
@@ -40,7 +40,7 @@ public class ShuttleSubjectMappingCreateRequestV2026R0: Codable, RawJSONReadable
     /// Initializer for a ShuttleSubjectMappingCreateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - jobId: The unique identifier of the shuttle job this mapping belongs to.
+    ///   - jobId: The unique identifier of the Shuttle job this mapping belongs to.
     ///   - discoveredSubjectId: The unique identifier of the discovered subject to map.
     ///   - revision: The discovery-requirements revision to resolve against. Omit to use the
     ///     latest revision.

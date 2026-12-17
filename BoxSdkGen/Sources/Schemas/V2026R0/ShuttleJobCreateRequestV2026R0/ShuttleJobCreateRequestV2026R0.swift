@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to create a new shuttle job.
+/// The request body used to create a new Shuttle job.
 public class ShuttleJobCreateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case name
@@ -21,19 +21,19 @@ public class ShuttleJobCreateRequestV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The human-readable name of the shuttle job.
+    /// The human-readable name of the Shuttle job.
     public let name: String
 
-    /// The type of work the shuttle job performs.
+    /// The type of work the Shuttle job performs.
     public let jobType: ShuttleJobCreateRequestV2026R0JobTypeField
 
     /// The unique identifier of the source system to migrate from.
     public let sourceSystemId: String
 
-    /// An optional free-form comment describing the shuttle job.
+    /// An optional free-form comment describing the Shuttle job.
     public let comment: String?
 
-    /// A list of free-form tags associated with the shuttle job.
+    /// A list of free-form tags associated with the Shuttle job.
     public let tags: [String]?
 
     /// The account mapping configuration that controls how source identities
@@ -41,21 +41,21 @@ public class ShuttleJobCreateRequestV2026R0: Codable, RawJSONReadable {
     /// the job is created with `is_enabled` set to `false`.
     public let accountMapping: ShuttleJobCreateRequestV2026R0AccountMappingField?
 
-    /// The tunable settings that control how the shuttle job runs.
+    /// The tunable settings that control how the Shuttle job runs.
     public let settings: ShuttleJobCreateRequestV2026R0SettingsField?
 
     /// Initializer for a ShuttleJobCreateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - name: The human-readable name of the shuttle job.
-    ///   - jobType: The type of work the shuttle job performs.
+    ///   - name: The human-readable name of the Shuttle job.
+    ///   - jobType: The type of work the Shuttle job performs.
     ///   - sourceSystemId: The unique identifier of the source system to migrate from.
-    ///   - comment: An optional free-form comment describing the shuttle job.
-    ///   - tags: A list of free-form tags associated with the shuttle job.
+    ///   - comment: An optional free-form comment describing the Shuttle job.
+    ///   - tags: A list of free-form tags associated with the Shuttle job.
     ///   - accountMapping: The account mapping configuration that controls how source identities
     ///     and permissions are translated into Box. When this object is omitted,
     ///     the job is created with `is_enabled` set to `false`.
-    ///   - settings: The tunable settings that control how the shuttle job runs.
+    ///   - settings: The tunable settings that control how the Shuttle job runs.
     public init(name: String, jobType: ShuttleJobCreateRequestV2026R0JobTypeField, sourceSystemId: String, comment: String? = nil, tags: [String]? = nil, accountMapping: ShuttleJobCreateRequestV2026R0AccountMappingField? = nil, settings: ShuttleJobCreateRequestV2026R0SettingsField? = nil) {
         self.name = name
         self.jobType = jobType

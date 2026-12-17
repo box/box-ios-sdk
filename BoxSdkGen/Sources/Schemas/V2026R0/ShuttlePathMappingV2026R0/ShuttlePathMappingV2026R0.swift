@@ -1,6 +1,6 @@
 import Foundation
 
-/// A standard representation of a shuttle path mapping. A path mapping
+/// A standard representation of a Shuttle path mapping. A path mapping
 /// connects a source location on the migrated system to a destination in Box,
 /// or marks the source path as skipped.
 public class ShuttlePathMappingV2026R0: Codable, RawJSONReadable {
@@ -22,10 +22,10 @@ public class ShuttlePathMappingV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle path mapping.
+    /// The unique identifier for the Shuttle path mapping.
     public let id: String
 
-    /// The unique identifier of the shuttle job this mapping belongs to.
+    /// The unique identifier of the Shuttle job this mapping belongs to.
     public let jobId: String
 
     /// Whether this source path is skipped during the migration.
@@ -43,8 +43,8 @@ public class ShuttlePathMappingV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttlePathMappingV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle path mapping.
-    ///   - jobId: The unique identifier of the shuttle job this mapping belongs to.
+    ///   - id: The unique identifier for the Shuttle path mapping.
+    ///   - jobId: The unique identifier of the Shuttle job this mapping belongs to.
     ///   - isPathSkipped: Whether this source path is skipped during the migration.
     ///   - source: 
     ///   - type: The value will always be `shuttle_path_mapping`.

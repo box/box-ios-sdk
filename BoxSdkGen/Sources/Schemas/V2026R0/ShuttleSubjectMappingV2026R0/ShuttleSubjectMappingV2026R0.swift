@@ -1,6 +1,6 @@
 import Foundation
 
-/// A standard representation of a shuttle subject mapping. A subject mapping
+/// A standard representation of a Shuttle subject mapping. A subject mapping
 /// connects a discovered source subject to a Box user or group, or marks the
 /// subject as skipped.
 public class ShuttleSubjectMappingV2026R0: Codable, RawJSONReadable {
@@ -24,10 +24,10 @@ public class ShuttleSubjectMappingV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle subject mapping.
+    /// The unique identifier for the Shuttle subject mapping.
     public let id: String
 
-    /// The unique identifier of the shuttle job this mapping belongs to.
+    /// The unique identifier of the Shuttle job this mapping belongs to.
     public let jobId: String
 
     /// Whether this subject is skipped during the migration.
@@ -53,8 +53,8 @@ public class ShuttleSubjectMappingV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleSubjectMappingV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle subject mapping.
-    ///   - jobId: The unique identifier of the shuttle job this mapping belongs to.
+    ///   - id: The unique identifier for the Shuttle subject mapping.
+    ///   - jobId: The unique identifier of the Shuttle job this mapping belongs to.
     ///   - isSubjectSkipped: Whether this subject is skipped during the migration.
     ///   - source: 
     ///   - type: The value will always be `shuttle_subject_mapping`.

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to create a shuttle job schedule.
+/// The request body used to create a Shuttle job schedule.
 public class ShuttleJobScheduleCreateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case jobId = "job_id"
@@ -19,7 +19,7 @@ public class ShuttleJobScheduleCreateRequestV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier of the shuttle job this schedule belongs to.
+    /// The unique identifier of the Shuttle job this schedule belongs to.
     public let jobId: String
 
     /// The kind of run the schedule starts. `scan` is not a valid schedule
@@ -37,7 +37,7 @@ public class ShuttleJobScheduleCreateRequestV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleJobScheduleCreateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - jobId: The unique identifier of the shuttle job this schedule belongs to.
+    ///   - jobId: The unique identifier of the Shuttle job this schedule belongs to.
     ///   - runMode: The kind of run the schedule starts. `scan` is not a valid schedule
     ///     run mode.
     ///   - trigger: 
