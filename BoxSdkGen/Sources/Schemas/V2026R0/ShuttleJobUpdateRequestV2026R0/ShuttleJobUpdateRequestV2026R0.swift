@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to update an existing shuttle job. Only the fields
+/// The request body used to update an existing Shuttle job. Only the fields
 /// supplied in the request body are changed.
 public class ShuttleJobUpdateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
@@ -20,31 +20,31 @@ public class ShuttleJobUpdateRequestV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The human-readable name of the shuttle job.
+    /// The human-readable name of the Shuttle job.
     public let name: String?
 
-    /// An optional free-form comment describing the shuttle job.
+    /// An optional free-form comment describing the Shuttle job.
     @CodableTriState public private(set) var comment: String?
 
-    /// A list of free-form tags associated with the shuttle job.
+    /// A list of free-form tags associated with the Shuttle job.
     public let tags: [String]?
 
     /// The account mapping configuration that controls how source identities
     /// and permissions are translated into Box.
     public let accountMapping: ShuttleJobUpdateRequestV2026R0AccountMappingField?
 
-    /// The tunable settings that control how the shuttle job runs.
+    /// The tunable settings that control how the Shuttle job runs.
     public let settings: ShuttleJobUpdateRequestV2026R0SettingsField?
 
     /// Initializer for a ShuttleJobUpdateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - name: The human-readable name of the shuttle job.
-    ///   - comment: An optional free-form comment describing the shuttle job.
-    ///   - tags: A list of free-form tags associated with the shuttle job.
+    ///   - name: The human-readable name of the Shuttle job.
+    ///   - comment: An optional free-form comment describing the Shuttle job.
+    ///   - tags: A list of free-form tags associated with the Shuttle job.
     ///   - accountMapping: The account mapping configuration that controls how source identities
     ///     and permissions are translated into Box.
-    ///   - settings: The tunable settings that control how the shuttle job runs.
+    ///   - settings: The tunable settings that control how the Shuttle job runs.
     public init(name: String? = nil, comment: TriStateField<String> = nil, tags: [String]? = nil, accountMapping: ShuttleJobUpdateRequestV2026R0AccountMappingField? = nil, settings: ShuttleJobUpdateRequestV2026R0SettingsField? = nil) {
         self.name = name
         self._comment = CodableTriState(state: comment)

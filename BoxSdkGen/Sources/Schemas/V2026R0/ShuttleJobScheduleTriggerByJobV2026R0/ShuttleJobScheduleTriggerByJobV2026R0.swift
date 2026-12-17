@@ -1,6 +1,6 @@
 import Foundation
 
-/// A job-based trigger that starts this schedule after another shuttle
+/// A job-based trigger that starts this schedule after another Shuttle
 /// job's run meets a condition.
 public class ShuttleJobScheduleTriggerByJobV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
@@ -18,7 +18,7 @@ public class ShuttleJobScheduleTriggerByJobV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier of the shuttle job whose run starts this
+    /// The unique identifier of the Shuttle job whose run starts this
     /// schedule.
     public let triggeredByJobId: String
 
@@ -32,7 +32,7 @@ public class ShuttleJobScheduleTriggerByJobV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleJobScheduleTriggerByJobV2026R0.
     ///
     /// - Parameters:
-    ///   - triggeredByJobId: The unique identifier of the shuttle job whose run starts this
+    ///   - triggeredByJobId: The unique identifier of the Shuttle job whose run starts this
     ///     schedule.
     ///   - lastRunCondition: When this schedule should start a run relative to the last run of
     ///     the triggering job.

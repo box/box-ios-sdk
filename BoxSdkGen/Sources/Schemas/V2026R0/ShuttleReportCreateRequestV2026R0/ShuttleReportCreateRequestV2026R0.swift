@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to generate a report for a shuttle run. Generation
+/// The request body used to generate a report for a Shuttle run. Generation
 /// is asynchronous: the created report is returned immediately in `pending`
 /// or `processing` status. Poll `GET /shuttle_reports/{shuttle_report_id}`
 /// while `status` is `pending` or `processing`. Stop when `status` is
@@ -24,7 +24,7 @@ public class ShuttleReportCreateRequestV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier of the shuttle run to generate a report for.
+    /// The unique identifier of the Shuttle run to generate a report for.
     public let runId: String
 
     /// The output file format of the report.
@@ -45,7 +45,7 @@ public class ShuttleReportCreateRequestV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleReportCreateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - runId: The unique identifier of the shuttle run to generate a report for.
+    ///   - runId: The unique identifier of the Shuttle run to generate a report for.
     ///   - format: The output file format of the report.
     ///   - sections: The sections to include in the report. Must be a non-empty subset of
     ///     the run's `available_report_sections`. This is an open list whose set

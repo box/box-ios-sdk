@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to start a shuttle job.
+/// The request body used to start a Shuttle job.
 public class ShuttleJobStartRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case mode

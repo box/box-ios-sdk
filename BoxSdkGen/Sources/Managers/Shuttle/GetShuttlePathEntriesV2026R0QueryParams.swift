@@ -1,7 +1,7 @@
 import Foundation
 
 public class GetShuttlePathEntriesV2026R0QueryParams {
-    /// The unique identifier of the shuttle job whose path entries to list.
+    /// The unique identifier of the Shuttle job whose path entries to list.
     public let jobId: String
 
     /// The side of the migration to browse.
@@ -33,7 +33,7 @@ public class GetShuttlePathEntriesV2026R0QueryParams {
     /// Initializer for a GetShuttlePathEntriesV2026R0QueryParams.
     ///
     /// - Parameters:
-    ///   - jobId: The unique identifier of the shuttle job whose path entries to list.
+    ///   - jobId: The unique identifier of the Shuttle job whose path entries to list.
     ///   - side: The side of the migration to browse.
     ///   - path: The human-readable parent path whose children are returned. This can
     ///     be used with or without `path_id`. Omit both, or pass `/` as `path`,

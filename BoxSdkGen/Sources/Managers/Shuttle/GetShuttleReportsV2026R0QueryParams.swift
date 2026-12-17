@@ -1,7 +1,7 @@
 import Foundation
 
 public class GetShuttleReportsV2026R0QueryParams {
-    /// The unique identifier of the shuttle run whose reports to list.
+    /// The unique identifier of the Shuttle run whose reports to list.
     public let runId: String
 
     /// Defines the position marker at which to begin returning results. This is
@@ -16,7 +16,7 @@ public class GetShuttleReportsV2026R0QueryParams {
     /// Initializer for a GetShuttleReportsV2026R0QueryParams.
     ///
     /// - Parameters:
-    ///   - runId: The unique identifier of the shuttle run whose reports to list.
+    ///   - runId: The unique identifier of the Shuttle run whose reports to list.
     ///   - marker: Defines the position marker at which to begin returning results. This is
     ///     used when paginating using marker-based pagination.
     ///     
