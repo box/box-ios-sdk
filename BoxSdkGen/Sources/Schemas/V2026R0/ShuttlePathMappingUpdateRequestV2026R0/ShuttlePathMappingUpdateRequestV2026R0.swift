@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to update an existing shuttle path mapping. Only the
+/// The request body used to update an existing Shuttle path mapping. Only the
 /// fields supplied in the request body are changed. `job_id`, `id`, and `type`
 /// are immutable.
 public class ShuttlePathMappingUpdateRequestV2026R0: Codable, RawJSONReadable {
