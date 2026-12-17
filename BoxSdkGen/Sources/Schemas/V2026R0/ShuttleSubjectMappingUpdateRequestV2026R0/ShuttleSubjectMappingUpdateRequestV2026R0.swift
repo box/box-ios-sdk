@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to update an existing shuttle subject mapping. Only
+/// The request body used to update an existing Shuttle subject mapping. Only
 /// the fields supplied in the request body are changed. `job_id`, `id`,
 /// `type`, `source`, `discovered_subject_id`, and `revision` are immutable.
 public class ShuttleSubjectMappingUpdateRequestV2026R0: Codable, RawJSONReadable {

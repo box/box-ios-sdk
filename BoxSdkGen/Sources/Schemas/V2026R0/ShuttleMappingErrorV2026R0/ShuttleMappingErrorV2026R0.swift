@@ -1,7 +1,7 @@
 import Foundation
 
 /// A problem encountered while preparing path, subject, or permission
-/// mappings for a shuttle job.
+/// mappings for a Shuttle job.
 public class ShuttleMappingErrorV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case id
@@ -25,7 +25,7 @@ public class ShuttleMappingErrorV2026R0: Codable, RawJSONReadable {
     /// The unique identifier for the mapping error.
     public let id: String
 
-    /// The unique identifier of the shuttle job this error belongs to.
+    /// The unique identifier of the Shuttle job this error belongs to.
     public let jobId: String
 
     /// The mapping revision this error belongs to.
@@ -48,7 +48,7 @@ public class ShuttleMappingErrorV2026R0: Codable, RawJSONReadable {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the mapping error.
-    ///   - jobId: The unique identifier of the shuttle job this error belongs to.
+    ///   - jobId: The unique identifier of the Shuttle job this error belongs to.
     ///   - revision: The mapping revision this error belongs to.
     ///   - category: The category of mapping work that produced the error. This is an open
     ///     string whose set of values can grow.

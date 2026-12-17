@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to update an existing shuttle job schedule. Only
+/// The request body used to update an existing Shuttle job schedule. Only
 /// the fields supplied in the request body are changed.
 public class ShuttleJobScheduleUpdateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {

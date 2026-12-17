@@ -1,6 +1,6 @@
 import Foundation
 
-/// A standard representation of a shuttle system. A shuttle system describes a
+/// A standard representation of a Shuttle system. A Shuttle system describes a
 /// source or destination that Shuttle can migrate content to or from, along
 /// with its current connection state.
 public class ShuttleSystemV2026R0: Codable, RawJSONReadable {
@@ -22,10 +22,10 @@ public class ShuttleSystemV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle system.
+    /// The unique identifier for the Shuttle system.
     public let id: String
 
-    /// The display name of the shuttle system.
+    /// The display name of the Shuttle system.
     public let name: String
 
     /// Identifies the kind of source or destination this system represents, for
@@ -34,7 +34,7 @@ public class ShuttleSystemV2026R0: Codable, RawJSONReadable {
     /// recognize rather than treating this as a fixed set.
     public let systemType: String
 
-    /// The current connection state of the shuttle system.
+    /// The current connection state of the Shuttle system.
     public let state: ShuttleSystemV2026R0StateField
 
     /// The value will always be `shuttle_system`.
@@ -46,13 +46,13 @@ public class ShuttleSystemV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleSystemV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle system.
-    ///   - name: The display name of the shuttle system.
+    ///   - id: The unique identifier for the Shuttle system.
+    ///   - name: The display name of the Shuttle system.
     ///   - systemType: Identifies the kind of source or destination this system represents, for
     ///     example `box`, `windows`, `sharepoint`, or `amazon_s3`. New system types
     ///     are added over time, so clients must tolerate values they do not
     ///     recognize rather than treating this as a fixed set.
-    ///   - state: The current connection state of the shuttle system.
+    ///   - state: The current connection state of the Shuttle system.
     ///   - type: The value will always be `shuttle_system`.
     ///   - label: A server-computed display label for the system.
     public init(id: String, name: String, systemType: String, state: ShuttleSystemV2026R0StateField, type: ShuttleSystemV2026R0TypeField = ShuttleSystemV2026R0TypeField.shuttleSystem, label: String? = nil) {

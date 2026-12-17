@@ -1,6 +1,6 @@
 import Foundation
 
-/// A paginated list of shuttle path entries.
+/// A paginated list of Shuttle path entries.
 public class ShuttlePathEntriesV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
         case entries
@@ -18,7 +18,7 @@ public class ShuttlePathEntriesV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// A list of shuttle path entries.
+    /// A list of Shuttle path entries.
     public let entries: [ShuttlePathEntryV2026R0]
 
     /// The limit that was used for these entries. This will be the same as the
@@ -35,7 +35,7 @@ public class ShuttlePathEntriesV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttlePathEntriesV2026R0.
     ///
     /// - Parameters:
-    ///   - entries: A list of shuttle path entries.
+    ///   - entries: A list of Shuttle path entries.
     ///   - limit: The limit that was used for these entries. This will be the same as the
     ///     `limit` query parameter unless that value exceeded the maximum value
     ///     allowed. The maximum value varies by API.

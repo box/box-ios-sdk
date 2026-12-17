@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body used to import a shuttle job's subject mappings from a
+/// The request body used to import a Shuttle job's subject mappings from a
 /// spreadsheet already stored in Box.
 public class ShuttleSubjectMappingImportCreateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
@@ -17,7 +17,7 @@ public class ShuttleSubjectMappingImportCreateRequestV2026R0: Codable, RawJSONRe
     }
 
 
-    /// The unique identifier of the shuttle job whose subject mappings are
+    /// The unique identifier of the Shuttle job whose subject mappings are
     /// replaced.
     public let jobId: String
 
@@ -29,7 +29,7 @@ public class ShuttleSubjectMappingImportCreateRequestV2026R0: Codable, RawJSONRe
     /// Initializer for a ShuttleSubjectMappingImportCreateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - jobId: The unique identifier of the shuttle job whose subject mappings are
+    ///   - jobId: The unique identifier of the Shuttle job whose subject mappings are
     ///     replaced.
     ///   - fileId: The unique identifier of the Box file holding the mapping workbook. The
     ///     file is read as the calling user, so it must live somewhere that user can
