@@ -1,6 +1,6 @@
 import Foundation
 
-/// A schedule that starts runs of a shuttle job. A schedule is either
+/// A schedule that starts runs of a Shuttle job. A schedule is either
 /// time-based or triggered by another job's run. Schedules cannot start a
 /// run in `scan` mode.
 public class ShuttleJobScheduleV2026R0: Codable, RawJSONReadable {
@@ -24,10 +24,10 @@ public class ShuttleJobScheduleV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The unique identifier for the shuttle job schedule.
+    /// The unique identifier for the Shuttle job schedule.
     public let id: String
 
-    /// The unique identifier of the shuttle job this schedule belongs to.
+    /// The unique identifier of the Shuttle job this schedule belongs to.
     public let jobId: String
 
     /// Whether the schedule is active.
@@ -52,8 +52,8 @@ public class ShuttleJobScheduleV2026R0: Codable, RawJSONReadable {
     /// Initializer for a ShuttleJobScheduleV2026R0.
     ///
     /// - Parameters:
-    ///   - id: The unique identifier for the shuttle job schedule.
-    ///   - jobId: The unique identifier of the shuttle job this schedule belongs to.
+    ///   - id: The unique identifier for the Shuttle job schedule.
+    ///   - jobId: The unique identifier of the Shuttle job this schedule belongs to.
     ///   - state: Whether the schedule is active.
     ///   - runMode: The kind of run the schedule starts. `scan` is not a valid schedule
     ///     run mode.

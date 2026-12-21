@@ -1,6 +1,6 @@
 import Foundation
 
-/// The request body for updating a shuttle system. Only the fields supplied are
+/// The request body for updating a Shuttle system. Only the fields supplied are
 /// changed.
 public class ShuttleSystemUpdateRequestV2026R0: Codable, RawJSONReadable {
     private enum CodingKeys: String, CodingKey {
@@ -16,13 +16,13 @@ public class ShuttleSystemUpdateRequestV2026R0: Codable, RawJSONReadable {
     }
 
 
-    /// The updated display name for the shuttle system.
+    /// The updated display name for the Shuttle system.
     public let name: String?
 
     /// Initializer for a ShuttleSystemUpdateRequestV2026R0.
     ///
     /// - Parameters:
-    ///   - name: The updated display name for the shuttle system.
+    ///   - name: The updated display name for the Shuttle system.
     public init(name: String? = nil) {
         self.name = name
     }
